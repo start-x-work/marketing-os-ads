@@ -1,3 +1,4 @@
+import { CliError } from "@start-x-work/mos-kit";
 import type { AdPlatform, Campaign, CampaignMetrics } from "./provider";
 import {
   fetchCampaignStats,
@@ -32,37 +33,14 @@ export function createYahooAdsPlatform(config: YahooAdsConfig): AdPlatform {
   };
 }
 
-/** @deprecated Use createYahooAdsPlatform(config). Stub kept for backwards compatibility. */
-export function createYahooAdsPlatformStub(): AdPlatform {
-  return {
-    async list() {
-      return [];
-    },
-    async get(id: string) {
-      return {
-        id,
-        name: `campaign-${id}`,
-        status: "UNKNOWN",
-        budget: 0,
-      };
-    },
-    async getMetrics(campaignId: string) {
-      return {
-        campaignId,
-        impressions: 0,
-        clicks: 0,
-        cost: 0,
-        conversions: 0,
-      };
-    },
-  };
-}
-
 export function createYahooAdsPlatformFromEnv(): AdPlatform {
   const accessToken = process.env.YAHOO_ADS_ACCESS_TOKEN?.trim();
   const accountId = Number(process.env.YAHOO_ADS_ACCOUNT_ID);
   if (!accessToken || !Number.isFinite(accountId)) {
-    return createYahooAdsPlatformStub();
+    throw new CliError(
+      "Yahoo! 広告の鍵がありません。YAHOO_ADS_ACCESS_TOKEN と YAHOO_ADS_ACCOUNT_ID を設定してください。",
+      "E_INPUT",
+    );
   }
   return createYahooAdsPlatform({
     accessToken,
