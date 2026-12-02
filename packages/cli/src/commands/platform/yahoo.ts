@@ -1,4 +1,7 @@
-import { createYahooAdsPlatform } from "@start-x-work/marketing-os-ads-core";
+import {
+  CliError,
+  createYahooAdsPlatform,
+} from "@start-x-work/marketing-os-ads-core";
 import { defineCommand } from "citty";
 import { runSafely } from "../../errors";
 import { render } from "../../output/render";
@@ -15,8 +18,9 @@ function resolveYahooConfig(args: {
     args["account-id"]?.trim() || process.env.YAHOO_ADS_ACCOUNT_ID,
   );
   if (!accessToken || !Number.isFinite(accountId)) {
-    throw new Error(
-      "Yahoo Ads credentials required. Set YAHOO_ADS_ACCESS_TOKEN and YAHOO_ADS_ACCOUNT_ID, or pass --access-token and --account-id.",
+    throw new CliError(
+      "Yahoo! 広告の鍵がありません。YAHOO_ADS_ACCESS_TOKEN と YAHOO_ADS_ACCOUNT_ID を設定してください。",
+      "E_INPUT",
     );
   }
   return createYahooAdsPlatform({

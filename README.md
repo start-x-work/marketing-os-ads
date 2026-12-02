@@ -45,7 +45,7 @@ const platform = createYahooAdsPlatform({
 });
 ```
 
-Or `createYahooAdsPlatformFromEnv()` when `YAHOO_ADS_ACCESS_TOKEN` and `YAHOO_ADS_ACCOUNT_ID` are set.
+`createYahooAdsPlatformFromEnv()` reads those two variables. If either is missing it throws `CliError` and does not return a campaign.
 
 CLI:
 

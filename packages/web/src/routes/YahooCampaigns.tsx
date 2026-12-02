@@ -11,7 +11,7 @@ export function YahooCampaigns() {
       const credentials = loadYahooCredentials();
       if (!credentials) {
         throw new Error(
-          "Yahoo Ads credentials not configured. Set them in the footer Settings.",
+          "Yahoo! 広告の鍵がありません。フッターの Yahoo 設定でトークンとアカウント ID を保存してください。",
         );
       }
       return listYahooCampaigns(credentials);
