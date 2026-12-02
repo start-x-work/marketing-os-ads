@@ -27,6 +27,17 @@ export {
   type CampaignStructure,
 } from "./campaign/structure";
 export {
+  CAMPAIGN_DIFF_SCHEMA,
+  CAMPAIGN_SNAPSHOT_SCHEMA,
+  type CampaignChangeDiff,
+  type CampaignFieldChange,
+  type CampaignRow,
+  type CampaignSnapshot,
+  CampaignSnapshotSchema,
+  diffCampaignSnapshots,
+  UNRECORDED_CHANGE_NOTE,
+} from "./changes/diff";
+export {
   type CreativeEval,
   CreativeEvalSchema,
   evaluateCreative,
