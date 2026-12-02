@@ -4,3 +4,4 @@ dist/
 .env.*
 .DS_Store
 *.log
+package.json.pack-backup

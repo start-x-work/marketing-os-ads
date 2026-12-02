@@ -55,9 +55,17 @@ export function YahooCampaigns() {
                 {list.data.campaigns.map((campaign) => (
                   <tr key={campaign.id}>
                     <td className="py-3">{campaign.id}</td>
-                    <td className="py-3">{campaign.name}</td>
-                    <td className="py-3">{campaign.status}</td>
-                    <td className="py-3">{campaign.budget.toLocaleString()}</td>
+                    <td className="py-3">
+                      {campaign.name ?? "取れませんでした"}
+                    </td>
+                    <td className="py-3">
+                      {campaign.status ?? "取れませんでした"}
+                    </td>
+                    <td className="py-3">
+                      {campaign.budget === null
+                        ? "取れませんでした"
+                        : campaign.budget.toLocaleString()}
+                    </td>
                   </tr>
                 ))}
               </tbody>

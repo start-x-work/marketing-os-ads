@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createYahooAdsPlatform } from "./yahoo";
-import { fetchCampaigns } from "./yahoo-client";
+import { fetchCampaigns, mapCampaign } from "./yahoo-client";
 
 vi.mock("./yahoo-client", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./yahoo-client")>();
@@ -56,6 +56,15 @@ describe("createYahooAdsPlatform", () => {
       clicks: 50,
       cost: 12000,
       conversions: 3,
+    });
+  });
+
+  it("leaves missing Yahoo fields null", () => {
+    expect(mapCampaign({ campaignId: 9 })).toEqual({
+      id: "9",
+      name: null,
+      status: null,
+      budget: null,
     });
   });
 });

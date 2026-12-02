@@ -2,16 +2,10 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { FeatureHeader } from "../components/FeatureHeader";
 import { FeedbackList } from "../components/IssueList";
-import { ScoreCard } from "../components/ScoreCard";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { Textarea } from "../components/ui/Textarea";
 import { evaluateCreative } from "../lib/api";
-
-function averageScore(scores: Record<string, number>): number {
-  const values = Object.values(scores);
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
-}
 
 export function CreativeEvaluate() {
   const [text, setText] = useState("Try Marketing-OS for decision support.");
@@ -24,7 +18,7 @@ export function CreativeEvaluate() {
       <FeatureHeader
         eyebrow="Creative"
         title="クリエイティブを評価"
-        description="広告文の明確さ・関連性・CTA・コンプライアンスを評価します。新しいコピーの生成は行いません。"
+        description="広告文の明確さ・関連性・CTA・コンプライアンスについて、確かめる点を並べます。点数は付けません。新しいコピーの生成は行いません。"
       />
       <Card className="mb-8">
         <form
@@ -55,24 +49,31 @@ export function CreativeEvaluate() {
       )}
       {evaluate.data && (
         <div className="space-y-6">
-          <ScoreCard
-            label="Overall"
-            score={averageScore(evaluate.data.scores)}
-          />
           <Card>
-            <h2 className="text-xl font-light text-slate">スコア内訳</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {Object.entries(evaluate.data.scores).map(([key, value]) => (
-                <div
-                  key={key}
+            <h2 className="text-xl font-light text-slate">確かめる点</h2>
+            <p className="mt-2 text-sm text-slate-muted">AI</p>
+            <ul className="mt-5 space-y-3">
+              {evaluate.data.points.map((point) => (
+                <li
+                  key={point.aspect}
                   className="rounded-2xl border border-border px-4 py-3"
                 >
-                  <p className="text-sm capitalize text-slate-muted">{key}</p>
-                  <p className="mt-1 text-2xl font-light text-slate">{value}</p>
-                </div>
+                  <p className="text-sm text-slate-muted">{point.aspect}</p>
+                  <p className="mt-1 text-slate">{point.note}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </Card>
+          {evaluate.data.missing.length > 0 && (
+            <Card>
+              <h2 className="text-xl font-light text-slate">
+                AI が返しませんでした
+              </h2>
+              <p className="mt-3 text-slate">
+                {evaluate.data.missing.join(", ")}
+              </p>
+            </Card>
+          )}
           <FeedbackList items={evaluate.data.feedback} />
         </div>
       )}

@@ -33,6 +33,14 @@ interface YahooStatsValue {
   };
 }
 
+/**
+ * LINEヤフー広告 API の既定版。
+ * 2026-12-02 時点でサポート中なのは v20。v19 のサポート終了は 2027-01-14、
+ * v21 の公開予定は 2026-12-09。出どころ: LINEヤフー広告 API のお知らせ。
+ * `apiVersion` を渡せばこの既定は使わない。
+ */
+export const DEFAULT_YAHOO_ADS_API_VERSION = "v20";
+
 function baseUrl(config: YahooAdsConfig): string {
   return config.channel === "display"
     ? "https://ads-display.yahooapis.jp/api"
@@ -45,7 +53,7 @@ export async function yahooRequest<T>(
   operation: string,
   body: Record<string, unknown>,
 ): Promise<T> {
-  const version = config.apiVersion ?? "v19";
+  const version = config.apiVersion ?? DEFAULT_YAHOO_ADS_API_VERSION;
   const url = `${baseUrl(config)}/${version}/${service}/${operation}`;
   const res = await fetch(url, {
     method: "POST",
@@ -114,11 +122,20 @@ export async function fetchCampaignStats(
   );
 
   const stats = rval.values?.[0]?.stats?.stats;
+  const fields = {
+    impressions: stats?.imp,
+    clicks: stats?.clicks,
+    cost: stats?.cost,
+    conversions: stats?.conversions,
+  };
   return {
-    impressions: stats?.imp ?? 0,
-    clicks: stats?.clicks ?? 0,
-    cost: stats?.cost ?? 0,
-    conversions: stats?.conversions ?? 0,
+    impressions: fields.impressions ?? null,
+    clicks: fields.clicks ?? null,
+    cost: fields.cost ?? null,
+    conversions: fields.conversions ?? null,
+    missing: Object.entries(fields)
+      .filter(([, value]) => value === undefined)
+      .map(([name]) => name),
   };
 }
 
@@ -130,8 +147,8 @@ export function mapCampaign(campaign: {
 }) {
   return {
     id: String(campaign.campaignId),
-    name: campaign.campaignName ?? `campaign-${campaign.campaignId}`,
-    status: campaign.userStatus ?? "UNKNOWN",
-    budget: campaign.dailyBudget ?? 0,
+    name: campaign.campaignName ?? null,
+    status: campaign.userStatus ?? null,
+    budget: campaign.dailyBudget ?? null,
   };
 }

@@ -34,18 +34,11 @@ Live: https://marketing-os-ads.pages.dev
 
 Campaign structure diagnosis and creative evaluation in the browser. **AI keys are BYOK** — users enter Gemini/OpenAI/Anthropic keys in Settings (sessionStorage). No operator-side AI Secrets required on Cloudflare Pages.
 
+ライブラリとしては配っていません。CLI と Web を使ってください。
+
 ## Yahoo! Ads platform (read-only)
 
-```typescript
-import { createYahooAdsPlatform } from "@start-x-work/marketing-os-ads-core";
-
-const platform = createYahooAdsPlatform({
-  accessToken: process.env.YAHOO_ADS_ACCESS_TOKEN!,
-  accountId: Number(process.env.YAHOO_ADS_ACCOUNT_ID),
-});
-```
-
-`createYahooAdsPlatformFromEnv()` reads those two variables. If either is missing it throws `CliError` and does not return a campaign.
+`createYahooAdsPlatformFromEnv()` reads `YAHOO_ADS_ACCESS_TOKEN` and `YAHOO_ADS_ACCOUNT_ID`. If either is missing it throws `CliError` and does not return a campaign. The default API version is v20. Set `YAHOO_ADS_API_VERSION` to replace it.
 
 CLI:
 
@@ -59,7 +52,7 @@ mos-ads platform yahoo metrics <campaign-id> --format json
 | OSS (this repo) | Commercial [Marketing-OS](https://marketing-os.jp) |
 |---|---|
 | Structure diagnosis, creative eval, Yahoo read-only | Delivery ops, team workflows, SLA |
-| CLI / Web / library (Apache-2.0) | Managed BPO & decision OS |
+| CLI / Web (Apache-2.0) | Managed BPO & decision OS |
 
 Boundary: [manifesto / Ads](https://github.com/start-x-work/manifesto/blob/main/ads/README.md)
 

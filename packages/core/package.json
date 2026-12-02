@@ -1,6 +1,6 @@
 {
   "name": "@start-x-work/marketing-os-ads-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "license": "Apache-2.0",
@@ -20,7 +20,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@start-x-work/mos-kit": "^0.2.0",
+    "@start-x-work/mos-kit": "^0.3.0",
     "zod": "^4.4.3"
   }
 }
