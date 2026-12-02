@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- `mos-ads changes diff <before> <after>` lists added, removed, and changed fields between two local `mos-ads/campaign-snapshot/v1` files. It does not judge the change. The output always says that unrecorded changes are unknown.
+- One comparison at a time. Daily capture and a check 30 days later stay on Marketing-OS.
+
 ## 0.3.0
 
 - Creative evaluation no longer returns numeric scores. Each aspect is a point to check (`points`) or a name in `missing` when the model omits it. Missing values are not filled with 0.

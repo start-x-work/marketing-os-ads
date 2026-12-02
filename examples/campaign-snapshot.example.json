@@ -1,0 +1,12 @@
+{
+  "schema": "mos-ads/campaign-snapshot/v1",
+  "exportedAt": "2026-12-01T00:00:00Z",
+  "campaigns": [
+    {
+      "id": "example-1",
+      "name": "Example",
+      "status": "enabled",
+      "budget": 100
+    }
+  ]
+}
