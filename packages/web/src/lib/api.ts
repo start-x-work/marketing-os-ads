@@ -9,12 +9,8 @@ export interface CampaignStructureResult {
 
 export interface CreativeEvalResult {
   creative: string;
-  scores: {
-    clarity: number;
-    relevance: number;
-    cta: number;
-    compliance: number;
-  };
+  points: Array<{ aspect: string; note: string; source: "ai" }>;
+  missing: string[];
   feedback: string[];
 }
 
@@ -33,7 +29,7 @@ export interface YahooCampaignListResult {
     id: string;
     name: string;
     status: string;
-    budget: number;
+    budget: number | null;
   }>;
 }
 

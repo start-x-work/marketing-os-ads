@@ -1,6 +1,6 @@
 {
   "name": "@start-x-work/mos-ads",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "license": "Apache-2.0",
@@ -18,12 +18,15 @@
     "./command": "./dist/command.cjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
+    "prepack": "node ./scripts/pack-manifest.mjs pre",
+    "postpack": "node ./scripts/pack-manifest.mjs post",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"

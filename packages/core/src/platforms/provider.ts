@@ -2,17 +2,18 @@ import type { ReadOnlyPlatform } from "@start-x-work/mos-kit";
 
 export interface Campaign {
   id: string;
-  name: string;
-  status: string;
-  budget: number;
+  name: string | null;
+  status: string | null;
+  budget: number | null;
 }
 
 export interface CampaignMetrics {
   campaignId: string;
-  impressions: number;
-  clicks: number;
-  cost: number;
-  conversions: number;
+  impressions: number | null;
+  clicks: number | null;
+  cost: number | null;
+  conversions: number | null;
+  missing: string[];
 }
 
 /** Read-only ad platform. Write methods are intentionally omitted. */
